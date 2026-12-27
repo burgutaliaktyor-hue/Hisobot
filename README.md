@@ -1,0 +1,7 @@
+# Natijalar va o‘yinlar oynasi
+
+So‘z ro‘yxatlari:
+- The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies (cefr-j.org).
+- Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). `k/C1.json` va `k/C2.json` shu litsenziya asosida.
+
+Ovozlar: Piper (amy, irina).
