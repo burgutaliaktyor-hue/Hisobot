@@ -1,5 +1,5 @@
 // Umumiy: öyinlar röyxati, daraja, tanga. index.html va oyin.html ikkalasi işlatadi
-const OY=[['p','⚽','Penalti','Barmoq bilan tepasiz'],['x2','🃏','Xotira','Rasm va inglizça söz'],['il','🐍','Ilon','Olma yeb össin'],['k2','🔢','2048','Raqamlarni birlaştir'],['s','🔤','Söz topiş','Harflarni töldir'],['a','🔀','Harflarni tuz','Aralaşgan söz'],['t','🇬🇧','Tarjima','10 söz'],['x','✅','Töğri gapni top','Grammatika'],['v','🧠','Viktorina','Umumiy bilim'],['b','🏟','Futbol viktorina','10 savol'],['h','➗','Tez hisob','Miya maşqi']];
+const OY=[['fu','⚽','Futbol','Pas, zarba, gol!'],['p','🥅','Penalti','Barmoq bilan tepasiz'],['x2','🃏','Xotira','Rasm va inglizça söz'],['il','🐍','Ilon','Olma yeb össin'],['k2','🔢','2048','Raqamlarni birlaştir'],['s','🔤','Söz topiş','Harflarni töldir'],['a','🔀','Harflarni tuz','Aralaşgan söz'],['t','🇬🇧','Tarjima','10 söz'],['x','✅','Töğri gapni top','Grammatika'],['v','🧠','Viktorina','Umumiy bilim'],['b','🏟','Futbol viktorina','10 savol'],['h','➗','Tez hisob','Miya maşqi']];
 // 3D belgilar: Microsoft Fluent Emoji (MIT)
 const E3=(s,c='')=>{s=String(s||'');if(!s)return'';return`<img class="e3 ${c}" src="e/${[...s].map(x=>x.codePointAt(0).toString(16)).filter(x=>x!='fe0f').join('-')}.webp" alt="${s}" draggable="false" onerror="this.replaceWith(this.alt)">`};
 const TIL={en:['🇬🇧','Ingliz tili'],ru:['🇷🇺','Rus tili']},BOLIM=14;
