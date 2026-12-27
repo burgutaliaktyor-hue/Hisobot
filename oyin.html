@@ -51,7 +51,8 @@ function konfetti(n=90){if(kam)return;cv.width=innerWidth;cv.height=innerHeight;
 function uç(){cx.clearRect(0,0,cv.width,cv.height);zar=zar.filter(z=>z.y<cv.height+20);for(const z of zar){z.x+=z.a;z.y+=z.b;z.b+=.5;z.a*=.985;z.r+=.18;cx.save();cx.translate(z.x,z.y);cx.rotate(z.r);cx.fillStyle=z.c;cx.fillRect(-z.s/2,-z.s/3,z.s,z.s*.66);cx.restore()}kr=zar.length?requestAnimationFrame(uç):0}
 const OY=[['p','⚽','Penalti','5 zarbali seriya'],['b','🏟','Futbol viktorina','10 savol'],['s','🔤','Söz topiş','Harflarni töldir'],['a','🔀','Harflarni tuz','Aralaşgan söz'],['t','🇬🇧','Tarjima','10 söz'],['x','✅','Töğri gapni top','Grammatika'],['v','🧠','Viktorina','Umumiy bilim'],['h','🔢','Tez hisob','Miya maşqi']];
 const boş=(t,o,s)=>{$('h').innerHTML=(o?'<button class="orq sh" data-menyu aria-label="Orqaga">←</button>':'')+`<b>${t}</b>`+(s!=null?`<span class="hisob sh" id="hs">${s}</span>`:'')};
-function menyu(){seans++;cancelAnimationFrame(soat);try{TG&&tg.BackButton.hide()}catch(e){}boş('Öyinlar');M.innerHTML=`<div class="men">${OY.map((o,i)=>`<button class="sh" data-oy="${o[0]}" style="animation-delay:${i*45}ms"><i style="animation-delay:${-i*.4}s">${o[1]}</i><div><span>${o[2]}</span><small>${rek[o[0]]?'🏆 Rekord: '+rek[o[0]]:o[3]}</small></div></button>`).join('')}</div>`;scrollTo(0,0)}
+const ich=new URLSearchParams(location.search).has('ich');
+function menyu(){if(ich){seans++;cancelAnimationFrame(soat);try{TG&&tg.BackButton.hide()}catch(e){}return history.back()}seans++;cancelAnimationFrame(soat);try{TG&&tg.BackButton.hide()}catch(e){}boş('Öyinlar');M.innerHTML=`<div class="men">${OY.map((o,i)=>`<button class="sh" data-oy="${o[0]}" style="animation-delay:${i*45}ms"><i style="animation-delay:${-i*.4}s">${o[1]}</i><div><span>${o[2]}</span><small>${rek[o[0]]?'🏆 Rekord: '+rek[o[0]]:o[3]}</small></div></button>`).join('')}</div>`;scrollTo(0,0)}
 function och(k){seans++;try{TG&&tg.BackButton.show()}catch(e){}scrollTo(0,0);k=='p'?penalti():k=='s'||k=='a'?soz(k):quiz(k)}
 function oxir(k,n,jami,yutdi,gap){const y=rekord(k,n);if(yutdi)konfetti(140);tit(yutdi?'success':'warning');M.innerHTML=`<div class="ox sh"><i>${yutdi?'🏆':'💪'}</i><h2>${gap}</h2><p>${jami?`Natija: ${n}/${jami}. `:''}${y?'Yangi rekord!':'Rekord: '+(rek[k]||0)}</p><div class="qat"><button class="asos" data-oy="${k}">Yana öynaş</button><button class="sh" data-menyu>Boşqa öyin</button></div></div>`}
 // ---- savol-javob
@@ -128,5 +129,5 @@ async function penalti(){const sn=seans,m=[],b=[];boş('Penalti',1);
   $('d1').innerHTML=dona(m);$('d2').innerHTML=dona(b);$('s1').textContent=y(m);$('s2').textContent=y(b);await kut(1500)}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('menyu'in b.dataset){M.onclick=null;tit('tap');menyu()}else if(b.dataset.oy){M.onclick=null;tit('tap');och(b.dataset.oy)}});
 if(TG){tg.ready();tg.expand();try{tg.disableVerticalSwipes()}catch(e){}try{tg.setHeaderColor('#2c121e');tg.setBackgroundColor('#0c0b10');tg.BackButton.onClick(()=>{M.onclick=null;menyu()})}catch(e){}}
-menyu();const bo=new URLSearchParams(location.search).get('o');if(bo&&OY.some(o=>o[0]==bo))och(bo);
+if(!ich)menyu();const bo=new URLSearchParams(location.search).get('o');if(bo&&OY.some(o=>o[0]==bo))och(bo);
 </script></body></html>
