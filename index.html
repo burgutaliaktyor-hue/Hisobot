@@ -23,8 +23,10 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .n{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
 .op{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #ffffff14;color:inherit;text-decoration:none}h2+.op,.m+.op,.k>.op:first-child{border-top:0}
 .op .e{width:42px;height:42px;border-radius:14px;background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff2e;color:#f58aa8;display:grid;place-items:center;flex:none}
+.op .e{position:relative;overflow:hidden}a.op .e{width:51px;height:68px;border-radius:13px}.op .e img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}.osh{font-size:15px;font-weight:650;letter-spacing:0;color:#6fdc9a;vertical-align:middle}
 .op .o{flex:1;min-width:0}.op .o div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.op .o.t div{white-space:normal}
-.ong{text-align:right}.ong .y{font-size:13px;font-weight:600;color:#f58aa8}
+.ong{text-align:right}.ong .y{font-size:13px;font-weight:600;color:#6fdc9a}
+main>*{animation:kir .45s cubic-bezier(.2,.9,.3,1) backwards}main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(n+4){animation-delay:.15s}@keyframes kir{from{opacity:0;transform:translateY(14px)}}@media (prefers-reduced-motion:reduce){main>*{animation:none}}main.jim>*{animation:none}
 .s{display:flex;gap:8px}.s button{padding:9px 14px;border-radius:22px;min-height:44px}
 .s .on{background:#f4f2f5;color:#17141c;font-weight:700}
 nav{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:3;user-select:none;-webkit-user-select:none}
@@ -47,19 +49,20 @@ const I={uy:'<path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',reel:'<
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),son=n=>(+n||0).toString().replace(/\B(?=(\d{3})+$)/g,' ');
 let d=null,tab='uy',tart='yangi',soz=null;
 try{d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(new URLSearchParams(location.search).get('d').replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){}
+const MQ=new Set(d&&d.q?d.q.map(i=>d.r[i][3]):[]),osh=n=>n>0?`<span class="osh">+${son(n)}</span>`:'';
 const boş=t=>`<div class="bosh">${t}</div>`;
-const reel=r=>`<a class="op" href="https://www.instagram.com/reel/${encodeURIComponent(r[3])}/"><div class="e">${svg('reel')}</div><div class="o"><div>${esc(r[0])}</div><div class="m">${esc(r[4])} · ❤️ ${son(r[2])}</div></div><div class="ong"><div class="n">${son(r[1])}</div>${r[5]?`<div class="y">+${son(r[5])}</div>`:''}</div></a>`;
+const reel=r=>`<a class="op" href="https://www.instagram.com/reel/${encodeURIComponent(r[3])}/"><div class="e">${svg('reel')}${MQ.has(r[3])?`<img src="m/${encodeURIComponent(r[3])}.jpg" alt="" loading="lazy">`:''}</div><div class="o"><div>${esc(r[0])}</div><div class="m">${esc(r[4])} · ❤️ ${son(r[2])}</div></div><div class="ong"><div class="n">${son(r[1])}</div>${r[5]?`<div class="y">+${son(r[5])}</div>`:''}</div></a>`;
 const hoz=()=>new Date(Date.now()+5*36e5).toISOString().slice(0,16); // Toşkent vaqti
 const reja=a=>a.map(x=>`<div class="op"><div class="n" style="width:52px">${x[0].slice(11)}</div><div class="o t"><div>${esc(x[1])}</div></div></div>`).join('');
 const sod=s=>s.toLowerCase().replace(/[öğşç]/g,c=>({ö:'o',ğ:'g',ş:'sh',ç:'ch'}[c])).replace(/[ʻʼ'’`]/g,'');
 const royxat=()=>[...d.r].filter(x=>!soz||sod(x[0]).includes(sod(soz))).sort((a,b)=>tart=='kop'?b[1]-a[1]:tart=='layk'?b[2]-a[2]:0).map(reel).join('')||boş('Topilmadi');
-function chiz(){
+function chiz(){$('m').className='';
  $('h').innerHTML={uy:'Instagram',reel:'Reellar',kun:'Reja',sinov:'Probniy'}[tab]+`<small>${d?'Yangilangan: '+esc(d.t):''}</small>`;
  let h='';
  if(!d)h=`<div class="k">${boş('Raqamlar kelmadi. Oynani bot içidagi tugmadan oçing.')}</div>`;
  else if(tab=='uy'){const top=[...d.r].sort((a,b)=>b[1]-a[1]),os=d.r.filter(r=>r[5]).sort((a,b)=>b[5]-a[5]),kel=d.j.filter(x=>x[0]>hoz()).slice(0,2);
-  h=`<div class="k"><div class="m">exanabi.uz körişlari</div><div class="katta">${son(d.s[0])}</div><div class="ikki"><div><div class="m">Layklar</div><div class="n">❤️ ${son(d.s[1])}</div></div><div><div class="m">Eng katta reel</div><div class="n">🏆 ${son(top[0][1])}</div></div></div></div>
-  <div class="k"><h2>Obunaçilar</h2><div class="ikki"><div><div class="m">exanabi.uz</div><div class="b">${son(d.f)}</div></div><div><div class="m">alijonov.live</div><div class="b">${son(d.a)}</div></div></div></div>
+  h=`<div class="k"><div class="m">exanabi.uz körişlari</div><div class="katta" data-n="${d.s[0]}">${son(d.s[0])}</div>${d.u&&d.u[2]>0?`<div class="m" style="margin-top:4px">${osh(d.u[2])} keçadan beri</div>`:''}<div class="ikki"><div><div class="m">Layklar</div><div class="n">❤️ ${son(d.s[1])}</div></div><div><div class="m">Eng katta reel</div><div class="n">🏆 ${son(top[0][1])}</div></div></div></div>
+  <div class="k"><h2>Obunaçilar</h2><div class="ikki"><div><div class="m">exanabi.uz</div><div class="b">${son(d.f)} ${osh((d.u||[])[0])}</div></div><div><div class="m">alijonov.live</div><div class="b">${son(d.a)} ${osh((d.u||[])[1])}</div></div></div></div>
   ${os.length?`<div class="k"><h2>Bugun ösganlar</h2>${os.slice(0,4).map(reel).join('')}</div>`:''}
   <div class="k"><h2>Eng köp körilgan</h2>${top.slice(0,3).map(reel).join('')}</div>
   ${kel.length?`<div class="k"><h2>Keyingi postlar</h2><div class="m">${kel[0][0].slice(8,10)}.${kel[0][0].slice(5,7)}</div>${reja(kel)}</div>`:''}`}
@@ -95,7 +98,8 @@ bar.addEventListener('pointerup',()=>{if(!bos)return;bos=false;ot(TB[qaysi()][0]
 bar.addEventListener('pointercancel',()=>{bos=false;boshla()});
 addEventListener('resize',()=>{X=joy(idx());chek()});
 document.addEventListener('input',e=>{if(e.target.id=='qs'){soz=e.target.value;$('rl').innerHTML=royxat()}});
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&tg&&tg.initData){e.preventDefault();return tg.openLink(a.href)}const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){if(e.detail==0){ot(b.dataset.tab);boshla()}return}if('q'in b.dataset){if(!d)return;tab='reel';soz='';chiz();scrollTo(0,0);boshla();return $('qs').focus()}if(b.dataset.s)tart=b.dataset.s;chiz()});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&tg&&tg.initData){e.preventDefault();return tg.openLink(a.href)}const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){if(e.detail==0){ot(b.dataset.tab);boshla()}return}if('q'in b.dataset){if(!d)return;tab='reel';soz='';chiz();scrollTo(0,0);boshla();return $('qs').focus()}if(b.dataset.s)tart=b.dataset.s;chiz();$('m').className='jim'});
 if(tg&&tg.initData){tg.ready();tg.expand();try{tg.disableVerticalSwipes()}catch(e){}try{tg.setHeaderColor('#2c121e');tg.setBackgroundColor('#0c0b10')}catch(e){}}
-chiz();X=joy(0);chek();
+chiz();const kt=document.querySelector('.katta');if(kt&&!kam){const N=+kt.dataset.n,t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900);kt.textContent=son(Math.round(N*(1-(1-k)**4)));if(k<1&&kt.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+X=joy(0);chek();
 </script></body></html>
