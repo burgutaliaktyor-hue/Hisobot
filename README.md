@@ -7,3 +7,5 @@ So‘z ro‘yxatlari:
 Ovozlar: Piper (amy, irina).
 
 3D: three.js (MIT). 3D belgilar: Microsoft Fluent Emoji (MIT).
+
+Odam modeli: MakeHuman (CC0).
