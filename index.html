@@ -40,10 +40,10 @@ nav{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-b
 .linza:after{content:"";position:absolute;inset:-1px;border-radius:inherit;opacity:var(--k,0);border:1px solid #ffffff80;box-shadow:inset 0 2px 5px #ffffff59,inset 0 -3px 8px #ff7c9c40,inset 6px 0 10px #b56ad62e,inset -6px 0 10px #f7b2672e,0 8px 22px #0000006b}
 .qidir{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}.qidir:active{transform:scale(1.13)}
 #qs{font:inherit;font-size:17px;width:100%;min-height:48px;padding:0 18px;border-radius:24px;color:#fff;background:#ffffff17;border:1px solid #ffffff2b;outline-offset:2px}#qs::placeholder{color:#ffffff99}
-.men{display:grid;grid-template-columns:1fr 1fr;gap:14px}.men button{text-align:left;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s cubic-bezier(.3,1.7,.5,1)}.men button:active{transform:scale(.95)}.men i{font-style:normal;font-size:42px;line-height:1}.men b{display:block}.men small{color:var(--m);font-size:13px}
 .bosh{color:var(--m);text-align:center;padding:14px 0}
 @media (prefers-reduced-transparency:reduce){.k,.shisha,.qidir{background:#211e28;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style></head><body><header id="h"></header><main id="m"></main><nav id="n" aria-label="Menyu"></nav>
+<script src="oy.js?v=1"></script>
 <script>
 const tg=window.Telegram&&Telegram.WebApp,$=i=>document.getElementById(i);
 const I={uy:'<path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',reel:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/>',kun:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',top:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',oyin:'<rect x="3" y="7" width="18" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15.500 11.500h.01M17.500 14h.01"/>',sinov:'<path d="M9 4h6M10 4v6l-5 9a1 1 0 0 0 1 1.500h12a1 1 0 0 0 1-1.500l-5-9V4"/>'};
@@ -51,8 +51,6 @@ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`,esc=s=>
 let d=null,tab='uy',tart='yangi',soz=null;
 try{d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(new URLSearchParams(location.search).get('d').replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){}
 const MQ=new Set(d&&d.q?d.q.map(i=>d.r[i][3]):[]),osh=n=>n>0?`<span class="osh">+${son(n)}</span>`:'';
-let rek={};try{rek=JSON.parse(localStorage.oyin||'{}')}catch(e){}
-const OY=[['p','⚽','Penalti','5 zarbali seriya'],['b','🏟','Futbol viktorina','10 savol'],['s','🔤','Söz topiş','Harflarni töldir'],['a','🔀','Harflarni tuz','Aralaşgan söz'],['t','🇬🇧','Tarjima','10 söz'],['x','✅','Töğri gapni top','Grammatika'],['v','🧠','Viktorina','Umumiy bilim'],['h','🔢','Tez hisob','Miya maşqi']];
 const boş=t=>`<div class="bosh">${t}</div>`;
 const reel=r=>`<a class="op" href="https://www.instagram.com/reel/${encodeURIComponent(r[3])}/"><div class="e">${svg('reel')}${MQ.has(r[3])?`<img src="m/${encodeURIComponent(r[3])}.jpg" alt="" loading="lazy">`:''}</div><div class="o"><div>${esc(r[0])}</div><div class="m">${esc(r[4])} · ❤️ ${son(r[2])}</div></div><div class="ong"><div class="n">${son(r[1])}</div>${r[5]?`<div class="y">+${son(r[5])}</div>`:''}</div></a>`;
 const hoz=()=>new Date(Date.now()+5*36e5).toISOString().slice(0,16); // Toşkent vaqti
@@ -62,7 +60,7 @@ const royxat=()=>[...d.r].filter(x=>!soz||sod(x[0]).includes(sod(soz))).sort((a,
 function chiz(){$('m').className='';
  $('h').innerHTML={uy:'Instagram',reel:'Reellar',kun:'Reja',sinov:'Probniy',oyin:'Öyinlar'}[tab]+`<small>${tab=='oyin'?'Tanlang va öynang':d?'Yangilangan: '+esc(d.t):''}</small>`;
  let h='';
- if(tab=='oyin')h=`<div class="men">${OY.map(o=>`<button class="k" data-oy="${o[0]}"><i>${o[1]}</i><div><b>${o[2]}</b><small>${rek[o[0]]?'🏆 Rekord: '+rek[o[0]]:o[3]}</small></div></button>`).join('')}</div>`;
+ if(tab=='oyin')h=menyuHTML('k');
  else if(!d)h=`<div class="k">${boş('Raqamlar kelmadi. Oynani bot içidagi tugmadan oçing.')}</div>`;
  else if(tab=='uy'){const top=[...d.r].sort((a,b)=>b[1]-a[1]),os=d.r.filter(r=>r[5]).sort((a,b)=>b[5]-a[5]),kel=d.j.filter(x=>x[0]>hoz()).slice(0,2);
   h=`<div class="k"><div class="m">exanabi.uz körişlari</div><div class="katta" data-n="${d.s[0]}">${son(d.s[0])}</div>${d.u&&d.u[2]>0?`<div class="m" style="margin-top:4px">${osh(d.u[2])} keçadan beri</div>`:''}<div class="ikki"><div><div class="m">Layklar</div><div class="n">❤️ ${son(d.s[1])}</div></div><div><div class="m">Eng katta reel</div><div class="n">🏆 ${son(top[0][1])}</div></div></div></div>
@@ -105,7 +103,7 @@ document.addEventListener('input',e=>{if(e.target.id=='qs'){soz=e.target.value;$
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&tg&&tg.initData){e.preventDefault();return tg.openLink(a.href)}const b=e.target.closest('button');if(!b)return;if(b.dataset.tab){if(e.detail==0){ot(b.dataset.tab);boshla()}return}if('q'in b.dataset){if(!d)return;tab='reel';soz='';chiz();scrollTo(0,0);boshla();return $('qs').focus()}if(b.dataset.oy){titra();try{sessionStorage.tab='oyin'}catch(x){}location.href='oyin.html?v='+(new URLSearchParams(location.search).get('v')||1)+'&ich=1&o='+b.dataset.oy;return}if(b.dataset.s)tart=b.dataset.s;chiz();$('m').className='jim'});
 if(tg&&tg.initData){tg.ready();tg.expand();try{tg.disableVerticalSwipes()}catch(e){}try{tg.setHeaderColor('#2c121e');tg.setBackgroundColor('#0c0b10')}catch(e){}}
 try{if(sessionStorage.tab){tab=sessionStorage.tab;sessionStorage.removeItem('tab')}}catch(e){}
-addEventListener('pageshow',e=>{if(e.persisted){try{rek=JSON.parse(localStorage.oyin||'{}');sessionStorage.removeItem('tab')}catch(x){}chiz()}});
+addEventListener('pageshow',e=>{if(e.persisted){try{oqi();sessionStorage.removeItem('tab')}catch(x){}chiz()}});
 chiz();const kt=document.querySelector('.katta');if(kt&&!kam){const N=+kt.dataset.n,t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/900);kt.textContent=son(Math.round(N*(1-(1-k)**4)));if(k<1&&kt.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
 X=joy(idx());chek();
 </script></body></html>
