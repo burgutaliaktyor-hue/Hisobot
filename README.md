@@ -9,3 +9,4 @@ Ovozlar: Piper (amy, irina).
 3D: three.js (MIT). 3D belgilar: Microsoft Fluent Emoji (MIT).
 
 Odam modeli: MakeHuman (CC0).
+Harakatlar: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), NSF EIA-0196217 granti bilan yaratilgan; BVH: Bruce Hahne.
