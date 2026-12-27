@@ -26,7 +26,8 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .op .e{position:relative;overflow:hidden}a.op .e{width:51px;height:68px;border-radius:13px}.op .e img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}.osh{font-size:15px;font-weight:650;letter-spacing:0;color:#6fdc9a;vertical-align:middle}
 .op .o{flex:1;min-width:0}.op .o div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.op .o.t div{white-space:normal}
 .ong{text-align:right}.ong .y{font-size:13px;font-weight:600;color:#6fdc9a}
-main>*{animation:kir .45s cubic-bezier(.2,.9,.3,1) backwards}main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(n+4){animation-delay:.15s}@keyframes kir{from{opacity:0;transform:translateY(14px)}}@media (prefers-reduced-motion:reduce){main>*{animation:none}}main.jim>*{animation:none}
+main{perspective:1100px}.k{box-shadow:inset 0 1px 0 #ffffff45,inset 0 -2px 0 #0000002e,0 6px 0 -1px #0e0a16,0 6px 0 0 #ffffff17,0 20px 34px #00000066!important}a.op .e{box-shadow:-3px 4px 0 #00000059,0 10px 16px #00000073;transform:perspective(300px) rotateY(calc(14deg + var(--tx)*9deg)) rotateX(calc(var(--ty)*-7deg));transform-origin:left}.katta{filter:drop-shadow(0 3px 0 #7a2348) drop-shadow(0 9px 10px #0009)}
+main>*{animation:kir .45s cubic-bezier(.2,.9,.3,1) backwards}main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(n+4){animation-delay:.15s}@keyframes kir{from{opacity:0;transform:translateY(26px) rotateX(-22deg) scale(.95)}}@media (prefers-reduced-motion:reduce){main>*{animation:none}}main.jim>*{animation:none}
 .s{display:flex;gap:8px}.s button{padding:9px 14px;border-radius:22px;min-height:44px}
 .s .on{background:#f4f2f5;color:#17141c;font-weight:700}
 nav{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:3;user-select:none;-webkit-user-select:none}
@@ -43,7 +44,7 @@ nav{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-b
 .bosh{color:var(--m);text-align:center;padding:14px 0}
 @media (prefers-reduced-transparency:reduce){.k,.shisha,.qidir{background:#211e28;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style></head><body><header id="h"></header><main id="m"></main><nav id="n" aria-label="Menyu"></nav>
-<script src="oy.js?v=2"></script>
+<script src="oy.js?v=3"></script>
 <script>
 const tg=window.Telegram&&Telegram.WebApp,$=i=>document.getElementById(i);
 const I={uy:'<path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',reel:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/>',kun:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',top:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',oyin:'<rect x="3" y="7" width="18" height="11" rx="5.500"/><path d="M8 10.500v4M6 12.500h4M15.500 11.500h.01M17.500 14h.01"/>',sinov:'<path d="M9 4h6M10 4v6l-5 9a1 1 0 0 0 1 1.500h12a1 1 0 0 0 1-1.500l-5-9V4"/>'};
@@ -52,7 +53,7 @@ let d=null,tab='uy',tart='yangi',soz=null;
 try{d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(new URLSearchParams(location.search).get('d').replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){}
 const MQ=new Set(d&&d.q?d.q.map(i=>d.r[i][3]):[]),osh=n=>n>0?`<span class="osh">+${son(n)}</span>`:'';
 const boş=t=>`<div class="bosh">${t}</div>`;
-const reel=r=>`<a class="op" href="https://www.instagram.com/reel/${encodeURIComponent(r[3])}/"><div class="e">${svg('reel')}${MQ.has(r[3])?`<img src="m/${encodeURIComponent(r[3])}.jpg" alt="" loading="lazy">`:''}</div><div class="o"><div>${esc(r[0])}</div><div class="m">${esc(r[4])} · ❤️ ${son(r[2])}</div></div><div class="ong"><div class="n">${son(r[1])}</div>${r[5]?`<div class="y">+${son(r[5])}</div>`:''}</div></a>`;
+const reel=r=>`<a class="op" href="https://www.instagram.com/reel/${encodeURIComponent(r[3])}/"><div class="e">${svg('reel')}${MQ.has(r[3])?`<img src="m/${encodeURIComponent(r[3])}.jpg" alt="" loading="lazy">`:''}</div><div class="o"><div>${esc(r[0])}</div><div class="m">${esc(r[4])} · ${E3('❤️')} ${son(r[2])}</div></div><div class="ong"><div class="n">${son(r[1])}</div>${r[5]?`<div class="y">+${son(r[5])}</div>`:''}</div></a>`;
 const hoz=()=>new Date(Date.now()+5*36e5).toISOString().slice(0,16); // Toşkent vaqti
 const reja=a=>a.map(x=>`<div class="op"><div class="n" style="width:52px">${x[0].slice(11)}</div><div class="o t"><div>${esc(x[1])}</div></div></div>`).join('');
 const sod=s=>s.toLowerCase().replace(/[öğşç]/g,c=>({ö:'o',ğ:'g',ş:'sh',ç:'ch'}[c])).replace(/[ʻʼ'’`]/g,'');
@@ -63,7 +64,7 @@ function chiz(){$('m').className='';
  if(tab=='oyin')h=menyuHTML('k');
  else if(!d)h=`<div class="k">${boş('Raqamlar kelmadi. Oynani bot içidagi tugmadan oçing.')}</div>`;
  else if(tab=='uy'){const top=[...d.r].sort((a,b)=>b[1]-a[1]),os=d.r.filter(r=>r[5]).sort((a,b)=>b[5]-a[5]),kel=d.j.filter(x=>x[0]>hoz()).slice(0,2);
-  h=`<div class="k"><div class="m">exanabi.uz körişlari</div><div class="katta" data-n="${d.s[0]}">${son(d.s[0])}</div>${d.u&&d.u[2]>0?`<div class="m" style="margin-top:4px">${osh(d.u[2])} keçadan beri</div>`:''}<div class="ikki"><div><div class="m">Layklar</div><div class="n">❤️ ${son(d.s[1])}</div></div><div><div class="m">Eng katta reel</div><div class="n">🏆 ${son(top[0][1])}</div></div></div></div>
+  h=`<div class="k"><div class="m">exanabi.uz körişlari</div><div class="katta" data-n="${d.s[0]}">${son(d.s[0])}</div>${d.u&&d.u[2]>0?`<div class="m" style="margin-top:4px">${osh(d.u[2])} keçadan beri</div>`:''}<div class="ikki"><div><div class="m">Layklar</div><div class="n">${E3('❤️','q')} ${son(d.s[1])}</div></div><div><div class="m">Eng katta reel</div><div class="n">${E3('🏆','q')} ${son(top[0][1])}</div></div></div></div>
   <div class="k"><h2>Obunaçilar</h2><div class="ikki"><div><div class="m">exanabi.uz</div><div class="b">${son(d.f)} ${osh((d.u||[])[0])}</div></div><div><div class="m">alijonov.live</div><div class="b">${son(d.a)} ${osh((d.u||[])[1])}</div></div></div></div>
   ${os.length?`<div class="k"><h2>Bugun ösganlar</h2>${os.slice(0,4).map(reel).join('')}</div>`:''}
   <div class="k"><h2>Eng köp körilgan</h2>${top.slice(0,3).map(reel).join('')}</div>

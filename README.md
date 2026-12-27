@@ -5,3 +5,5 @@ So‘z ro‘yxatlari:
 - Octanove Vocabulary Profile C1/C2 (CC BY-SA 4.0). `k/C1.json` va `k/C2.json` shu litsenziya asosida.
 
 Ovozlar: Piper (amy, irina).
+
+3D: three.js (MIT). 3D belgilar: Microsoft Fluent Emoji (MIT).
