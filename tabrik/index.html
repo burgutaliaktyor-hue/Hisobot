@@ -28,10 +28,17 @@ button.i{background:#22394a;color:#fff3dc}
 .past{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #sham p{font-size:21px;font-weight:700}
 #oxir{justify-content:flex-end}
-#xat{background:#fff3dc;color:#2a1c14;border-radius:22px;padding:22px 22px 18px;width:min(100%,430px);text-align:left;max-height:46vh;overflow:auto;pointer-events:auto}
+#xat{background:#fff3dc;color:#2a1c14;border-radius:22px;padding:22px 22px 18px;width:min(100%,430px);text-align:left;max-height:54vh;overflow:auto;pointer-events:auto}
 #xat p{white-space:pre-wrap;overflow-wrap:anywhere}
 #xat b{display:block;margin-top:12px;font-weight:800;color:#b0264c}
 #oxir .past{margin-top:14px}
+#rasm{padding-top:calc(5vh + env(safe-area-inset-top));gap:18px}
+#dasta{position:relative;flex:1 1 0;width:100%;min-height:0;max-width:520px}
+#dasta>*{position:absolute;inset:0;margin:auto;max-width:92%;max-height:96%;background:#fff3dc;padding:10px;border-radius:8px;box-shadow:0 14px 34px #0008;opacity:0;transform:translateY(60vh) rotate(14deg);transition:transform .75s cubic-bezier(.2,.9,.25,1),opacity .35s}
+#dasta>.t{opacity:1;transform:rotate(var(--b))}
+#rg{font-weight:700;font-size:21px;min-height:3em;transition:opacity .25s}
+#rasm .past{margin-top:0}
+@media (prefers-reduced-motion:reduce){#dasta>*{transform:none;transition:opacity .3s}}
 #yasa{justify-content:flex-start;overflow:auto;padding-top:6vh;background:#10202b}
 #yasa h1{font-size:34px}
 form{width:min(100%,430px);margin-top:20px;display:grid;gap:14px;text-align:left}
@@ -39,7 +46,7 @@ label{font-weight:700;font-size:16px;display:grid;gap:6px}
 input,textarea{font:500 17px G,sans-serif;width:100%;border:2px solid #3a5568;background:#182d3b;color:#fff3dc;border-radius:14px;padding:13px 14px}
 textarea{min-height:120px;resize:vertical}
 #hol{min-height:1.5em;font-size:16px;color:#d5cdb9}
-@media (max-height:640px){#xat{max-height:40vh;padding:16px 18px}h1{font-size:36px}}
+@media (max-height:640px){#xat{max-height:54vh;padding:16px 18px}h1{font-size:36px}}
 </style>
 </head>
 <body>
@@ -47,6 +54,7 @@ textarea{min-height:120px;resize:vertical}
 <section class="p" id="kir"><h1 id="kh"></h1><p>Senga kiçkina sovğa bor. Ovozni yoqib qöy.</p><div class="past"><button id="och">Oçiş</button></div></section>
 <section class="p" id="sham"><p id="sm">Tilak tila va şamlarni bosib öçir</p><div class="past"><button class="i" id="mik">Puflab öçiraman</button></div></section>
 <section class="p" id="oxir"><div id="xat"><p id="xt"></p><b id="xk"></b></div><div class="past"><button id="yana">Yana muşak</button><button class="i" id="bosh">Boşidan</button></div></section>
+<section class="p" id="rasm"><div id="dasta"></div><p id="rg" aria-live="polite"></p><div class="past"><button id="key">Keyingisi</button></div></section>
 <section class="p" id="yasa"><h1>Tabrik yasaymiz</h1><form id="f">
 <label>Kimga<input id="fi" maxlength="16" required placeholder="Ismi" autocomplete="off"></label>
 <label>Tilagingiz<textarea id="ft" maxlength="400"></textarea></label>
@@ -55,9 +63,9 @@ textarea{min-height:120px;resize:vertical}
 <script>
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.hash.slice(1));
 const TILAK="Tuğilgan kuning bilan, döstim!\n\nYonimda borligingdan xursandman. Soğ böl, köp kul, katta orzularing bittalab röyobga çiqsin.";
-const ISM=(q.get("i")||"").trim().slice(0,16),XAT=(q.get("t")||TILAK).slice(0,400),KIM=(q.get("k")||"").slice(0,24);
+let ISM=(q.get("i")||"").trim().slice(0,16),XAT=(q.get("t")||TILAK).slice(0,400),KIM=(q.get("k")||"").slice(0,24),RS=[];
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const c=$("c"),x=c.getContext("2d");let W,H,D,U,cx,ty,S="yasa",t0=0,dim=0,wind=0;
+const c=$("c"),x=c.getContext("2d");let tk=1,W,H,D,U,cx,ty,S="yasa",t0=0,dim=0,wind=0;
 const ekran=n=>{S=n;for(const e of document.querySelectorAll(".p"))e.classList.toggle("k",e.id===n)};
 let yul=[];
 function olcha(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;U=Math.min(W/390,H/720,1.5);cx=W/2;ty=H*.74;
@@ -91,7 +99,7 @@ function harfYig(){const o=document.createElement("canvas"),w=o.width=Math.ceil(
 function chiz(t){x.setTransform(D,0,0,D,0,0);const g=x.createLinearGradient(0,0,0,ty);g.addColorStop(0,"#0c1a25");g.addColorStop(1,"#1d3a49");x.fillStyle=g;x.fillRect(0,0,W,H);
  for(const s of yul){x.globalAlpha=.35+.35*Math.sin(t/900+s.f);x.fillStyle="#fff3dc";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}x.globalAlpha=1;
  const on=sham.filter(s=>s.on).length;dim+=((1-on/5)-dim)*.05;wind*=.92;
- tort(t);x.globalCompositeOperation="lighter";
+ tk+=((S==="rasm"?0:1)-tk)*.09;x.save();x.translate(0,(1-tk)*H*.6);tort(t);x.restore();x.globalCompositeOperation="lighter";
  rak=rak.filter(r=>{r.p+=.022;const e=1-(1-r.p)**2,X=r.x+(r.tx-r.x)*e,Y=r.y+(r.ty-r.y)*e;zar.push({x:X,y:Y,vx:(Math.random()-.5)*.4,vy:.6,l:.45,r:"#ffd48a"});if(r.p>=1){if(r.ism){harfYig();ovoz("portla")}else otil(r.tx,r.ty);return false}return true});
  zar=zar.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.975;p.vy=p.vy*.975+.03;p.l-=.013;if(p.l<=0)return false;x.globalAlpha=Math.min(1,p.l*1.4);x.fillStyle=p.r;x.beginPath();x.arc(p.x,p.y,2.1*p.l+.5,0,7);x.fill();return true});
  for(const p of harf){p.x+=(p.X-p.x)*.055;p.y+=(p.Y-p.y)*.055;x.globalAlpha=calm?.95:.78+.22*Math.sin(t/260+p.f);x.fillStyle=p.r;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()}
@@ -105,7 +113,14 @@ function kuy(){if(!A)return;const b=.52,s=A.currentTime+.1;let t=1;KUY.forEach((
 function ovoz(n){if(!A||calm&&n==="uch")return;const t=A.currentTime,l=n==="portla"?.9:n==="puf"?.35:.5,b=A.createBuffer(1,A.sampleRate*l,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**(n==="portla"?3:1.5);const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=b;f.type=n==="portla"?"lowpass":"bandpass";f.frequency.value=n==="portla"?520:n==="puf"?700:1500;if(n==="uch")f.frequency.linearRampToValueAtTime(3200,t+l);g.gain.value=n==="portla"?.5:n==="puf"?.3:.035;s.connect(f).connect(g).connect(ust);s.start()}
 function ochir(s){if(!s||!s.on)return;s.on=0;s.k=1;ovoz("puf");navigator.vibrate&&navigator.vibrate(20);const n=sham.filter(s=>s.on).length;if(n)$("sm").textContent=n===1?"Oxirgisi qoldi":n+" ta qoldi";else{$("sm").textContent="Tilaging qabul bölsin";mikYop();setTimeout(bayram,1500)}}
 let bt=[];const key=(f,m)=>bt.push(setTimeout(f,m));
-function bayram(){ekran("");rakAt(W*.25,H*.24);key(()=>rakAt(W*.76,H*.18),450);key(()=>rakAt(W*.5,H*.33),950);key(()=>rak.push({x:cx,y:ty,tx:cx,ty:H*.2,p:0,ism:1}),2100);key(()=>rakAt(W*.18,H*.38),3600);key(()=>rakAt(W*.82,H*.36),3900);key(()=>ekran("oxir"),4700)}
+function bayram(){ekran("");rakAt(W*.25,H*.24);key(()=>rakAt(W*.76,H*.18),450);key(()=>rakAt(W*.5,H*.33),950);key(()=>rak.push({x:cx,y:ty,tx:cx,ty:H*.2,p:0,ism:1}),2100);key(()=>rakAt(W*.18,H*.38),3600);key(()=>rakAt(W*.82,H*.36),3900);key(()=>RS.length?rasmlar():ekran("oxir"),RS.length?6200:4700)}
+let rn=-1;function rasmlar(){rn=-1;for(const e of $("dasta").children)e.classList.remove("t");ekran("rasm");harf.forEach(p=>{const a=Math.random()*6.28;p.X=cx+Math.cos(a)*W;p.Y=H*.3+Math.sin(a)*H});setTimeout(()=>{if(S==="rasm")harf=[]},900);keyRasm()}
+function past(v){if(A)ust.gain.setTargetAtTime(v,A.currentTime,.15)}
+function korsat(){const r=RS[rn];r.e.classList.add("t");if(r.v){past(0);r.e.currentTime=0;r.e.play().catch(()=>{r.e.muted=true;r.e.play().catch(()=>{})})}$("rg").textContent=r.m;$("rg").style.opacity=1}
+function keyRasm(){if(rn>=0&&RS[rn].v){RS[rn].e.pause();past(.8)}if(++rn>=RS.length){harfYig();ekran("oxir");rakAt(W*.2,H*.3);rakAt(W*.8,H*.26);return}
+ $("key").textContent=rn===RS.length-1?"Tilakni oçiş":"Keyingisi";if(A&&!RS[rn].v)nota([523,587,659,784,880,1047][rn%6],A.currentTime,1.2,.1);
+ if(RS[rn].ok)korsat();else $("rg").textContent="Yuklanyapti..."}
+$("key").onclick=keyRasm;
 function boshla(){bt.forEach(clearTimeout);bt=[];harf=[];zar=[];rak=[];sham.forEach(s=>{s.on=1;s.k=0});$("sm").textContent="Tilak tila va şamlarni bosib öçir";$("mik").hidden=false;ekran("sham")}
 $("och").onclick=()=>{try{A=A||new(window.AudioContext||webkitAudioContext)();if(!ust){ust=A.createGain();ust.gain.value=.8;ust.connect(A.destination)}A.resume();kuy()}catch(e){A=null}boshla()};
 $("bosh").onclick=boshla;$("yana").onclick=()=>{for(let i=0;i<3;i++)key(()=>rakAt(W*(.15+Math.random()*.7),H*(.1+Math.random()*.32)),i*280)};
@@ -122,8 +137,16 @@ $("ft").value=TILAK;
 $("f").onsubmit=async e=>{e.preventDefault();const u=hav();try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({url:u});$("hol").textContent="Tayyor"}else{await navigator.clipboard.writeText(u);$("hol").textContent="Havola nusxalandi, döstingizga yuboring"}}catch(_){if(_.name!=="AbortError"){prompt("Havolani nusxalang",u)}}};
 $("kor").onclick=()=>{if($("f").reportValidity())open(hav(),"_blank")};
 addEventListener("hashchange",()=>location.reload());addEventListener("resize",olcha);
+const b64=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+async function oqi(){const d=q.get("d"),k=q.get("s");if(!/^[a-z0-9]+$/.test(d||"")||!k)return; const kk=await crypto.subtle.importKey("raw",b64(k),"AES-GCM",false,["decrypt"]);
+ const och=async n=>{const o=await fetch("d/"+n+".bin");if(!o.ok)throw 0;const u=new Uint8Array(await o.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},kk,u.slice(12))};
+ const j=JSON.parse(new TextDecoder().decode(await och(d)));
+ ISM=j.i;XAT=j.t;KIM=j.k;RS=j.r;RS.forEach((r,n)=>{const e=r.e=document.createElement(r.v?"video":"img");if(r.v){e.playsInline=true;e.preload="auto";e.onclick=()=>{e.paused?e.play():e.pause()}}else e.alt="";e.style.setProperty("--b",[-2.5,2,-1.2,3,-3,1.4][n%6]*(r.v?.4:1)+"deg");$("dasta").append(e)});
+ (async()=>{for(let n=0;n<RS.length;n++)for(let u=0;u<4;u++)try{const e=RS[n].e;e.src=URL.createObjectURL(new Blob([await och(d+n)],{type:RS[n].v?"video/mp4":"image/jpeg"}));RS[n].ok=1;if(rn===n&&S==="rasm")korsat();break}catch(_){await new Promise(z=>setTimeout(z,900))}})()}
+(async()=>{olcha();let x2="";try{await oqi()}catch(e){x2="Havola töliq emas. Uni qaytadan nusxalab oç."}
 $("kh").textContent=ISM+", bu senga";$("xt").textContent=XAT;$("xk").textContent=KIM&&"— "+KIM;
-olcha();ekran(ISM?"kir":"yasa");document.fonts.load("900 80px G","aöğş");requestAnimationFrame(chiz);
+if(x2){$("kh").textContent="Oçilmadi";document.querySelector("#kir p").textContent=x2;$("och").hidden=true}
+ekran(ISM||x2?"kir":"yasa");document.fonts.load("900 80px G","aöğş");requestAnimationFrame(chiz)})();
 </script>
 </body>
 </html>
