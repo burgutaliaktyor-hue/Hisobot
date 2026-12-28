@@ -139,7 +139,7 @@ $("kor").onclick=()=>{if($("f").reportValidity())open(hav(),"_blank")};
 addEventListener("hashchange",()=>location.reload());addEventListener("resize",olcha);
 const b64=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
 async function oqi(){const d=q.get("d"),k=q.get("s");if(!/^[a-z0-9]+$/.test(d||"")||!k)return; const kk=await crypto.subtle.importKey("raw",b64(k),"AES-GCM",false,["decrypt"]);
- const och=async n=>{const o=await fetch("d/"+n+".bin");if(!o.ok)throw 0;const u=new Uint8Array(await o.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},kk,u.slice(12))};
+ const och=async n=>{const o=await fetch("d/"+n+".bin",{cache:"no-cache"});if(!o.ok)throw 0;const u=new Uint8Array(await o.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},kk,u.slice(12))};
  const j=JSON.parse(new TextDecoder().decode(await och(d)));
  ISM=j.i;XAT=j.t;KIM=j.k;RS=j.r;RS.forEach((r,n)=>{const e=r.e=document.createElement(r.v?"video":"img");if(r.v){e.playsInline=true;e.preload="auto";e.onclick=()=>{e.paused?e.play():e.pause()}}else e.alt="";e.style.setProperty("--b",[-2.5,2,-1.2,3,-3,1.4][n%6]*(r.v?.4:1)+"deg");$("dasta").append(e)});
  (async()=>{for(let n=0;n<RS.length;n++)for(let u=0;u<4;u++)try{const e=RS[n].e;e.src=URL.createObjectURL(new Blob([await och(d+n)],{type:RS[n].v?"video/mp4":"image/jpeg"}));RS[n].ok=1;if(rn===n&&S==="rasm")korsat();break}catch(_){await new Promise(z=>setTimeout(z,900))}})()}
