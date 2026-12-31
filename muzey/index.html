@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kursimiz muzeyi 🐧</title><meta name="robots" content="noindex"><meta name="theme-color" content="#081231">
+<meta property="og:title" content="Kursimiz muzeyi 🐧"><meta property="og:description" content="Sizlarga kiçkina sovğa bor"><meta property="og:image" content="https://burgutaliaktyor-hue.github.io/Hisobot/muzey/rasm.jpg">
+<style>
+@font-face{font-family:G;src:url(lat.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:G;src:url(ext.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#081231;color:#fff6e4;font:500 18px/1.45 G,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#x{position:fixed;inset:0;background:#ffe3b3;opacity:0;pointer-events:none}
+.p{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(7vh + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;pointer-events:none}
+.p.k{opacity:1;visibility:visible}.p.k button,.p.k video{pointer-events:auto}
+h1{font-weight:800;font-size:clamp(34px,11vw,60px);line-height:1.04;text-wrap:balance;text-shadow:0 3px 22px #08123199}
+#kir p{margin-top:auto;color:#14304c;font-weight:700}
+button{font:700 18px G,sans-serif;border:0;border-radius:16px;padding:15px 28px;min-height:54px;background:#ffb52e;color:#2b1600;cursor:pointer;box-shadow:0 6px 18px #0003}
+button:active{transform:translateY(2px)}button:disabled{opacity:.75}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button.i{background:#22394a;color:#fff6e4}
+.q{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+#y{position:fixed;left:50%;bottom:calc(7vh + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#fff6e4;color:#4a1a10;font-weight:800;font-size:20px;padding:12px 22px;border-radius:18px;opacity:0;transition:.45s;white-space:nowrap;pointer-events:none;box-shadow:0 10px 30px #0006}
+#y.k{opacity:1;transform:translate(-50%,0)}
+#rol{background:#0a0508e6;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));gap:10px}
+#rol video{min-height:0;flex:0 1 auto;max-width:100%;max-height:calc(100% - 64px);aspect-ratio:9/16;border-radius:18px;background:#000;transform:scale(.2) rotate(-8deg);transition:transform .8s cubic-bezier(.2,1.2,.35,1)}
+#rol.k video{transform:none}#ro{padding:9px 20px;min-height:46px;font-size:16px}#rp{position:absolute;top:45%}
+#xat{background:#fff6e4;color:#3a1712;border-radius:22px;padding:20px 22px 16px;width:min(100%,430px);box-shadow:0 14px 40px #0006}
+#xat p{white-space:pre-wrap;font-weight:700;font-size:21px;line-height:1.35}#xat b{display:block;margin-top:10px;color:#b0264c;font-weight:800}
+#oxir .q{margin-top:auto}[hidden]{display:none!important}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas><div id="x"></div>
+<section class="p" id="kir"><h1 id="kh">Kursdoşlar, bu sizlarga</h1><p id="kp">Pingvin sizni muzeyga olib kiradi. Ovozni yoqib qöying.</p><div class="q"><button id="och" disabled>Yuklanyapti</button></div></section>
+<div id="y" role="status"></div>
+<section class="p" id="rol"><video id="v" playsinline preload="auto"></video><button id="rp" hidden>Köriş</button><button class="i" id="ro">Yopiş</button></section>
+<section class="p" id="oxir"><div id="xat"><p id="ot"></p><b id="ok"></b></div><div class="q"><button id="qayta">Rolikni qayta köriş</button><button class="i" id="bosh">Boşidan</button></div></section>
+<script src="m.js"></script></body></html>
